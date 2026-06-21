@@ -1,0 +1,186 @@
+/* =============================================
+   ORDER / CONTACT FORM
+   ============================================= */
+
+.order-section {
+  background: var(--navy2);
+  padding: 88px 60px;
+}
+
+.order-inner {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.order-info h3 {
+  font-family: 'Almarai', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+.order-info p {
+  font-size: 0.9rem;
+  color: var(--cdim);
+  line-height: 1.8;
+  margin-bottom: 26px;
+}
+
+.info-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.iitem {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.iicon {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  background: rgba(232,99,10,0.1);
+  border: 1px solid rgba(232,99,10,0.25);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+}
+
+.itext {
+  font-size: 0.86rem;
+  color: var(--cdim);
+}
+
+.itext strong {
+  color: #fff;
+  display: block;
+  font-size: 0.76rem;
+  margin-bottom: 1px;
+}
+
+/* Form */
+.order-form {
+  background: var(--navy3);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 34px;
+}
+
+.order-form h4 {
+  font-family: 'Almarai', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 22px;
+}
+
+.f-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.f-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.f-group label {
+  font-size: 0.78rem;
+  color: var(--cdim);
+}
+
+.f-group input,
+.f-group select,
+.f-group textarea {
+  background: var(--navy4);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 4px;
+  padding: 11px 13px;
+  color: var(--cream);
+  font-family: 'Tajawal', sans-serif;
+  font-size: 0.86rem;
+  outline: none;
+  transition: border-color 0.3s ease;
+  resize: none;
+  width: 100%;
+}
+
+.f-group input:focus,
+.f-group select:focus,
+.f-group textarea:focus {
+  border-color: rgba(232,99,10,0.5);
+}
+
+.f-group input::placeholder,
+.f-group textarea::placeholder {
+  color: rgba(240,237,232,0.22);
+}
+
+.f-group select option {
+  background: var(--navy2);
+}
+
+/* WhatsApp Button */
+.btn-whatsapp {
+  width: 100%;
+  background: #25D366;
+  color: #fff;
+  padding: 14px;
+  border: none;
+  border-radius: 6px;
+  font-family: 'Almarai', sans-serif;
+  font-size: 0.98rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: var(--transition);
+  box-shadow: 0 6px 25px rgba(37,211,102,0.3);
+}
+
+.btn-whatsapp:hover {
+  background: #1db954;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 35px rgba(37,211,102,0.4);
+}
+
+.btn-whatsapp svg {
+  width: 20px;
+  height: 20px;
+  fill: #fff;
+  flex-shrink: 0;
+}
+
+.form-note {
+  font-size: 0.72rem;
+  color: var(--cdim);
+  text-align: center;
+  margin-top: 8px;
+  opacity: 0.7;
+}
+
+/* Input validation state */
+.f-group input.invalid,
+.f-group select.invalid {
+  border-color: #e84242;
+  animation: shake 0.35s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}

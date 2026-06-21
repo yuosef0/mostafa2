@@ -1,0 +1,260 @@
+/* =============================================
+   VARIABLES, RESET & GLOBAL
+   ============================================= */
+
+:root {
+  --navy:    #0D1B2E;
+  --navy2:   #132338;
+  --navy3:   #1A2E46;
+  --navy4:   #223554;
+  --orange:  #E8630A;
+  --orange2: #FF7A22;
+  --cream:   #F0EDE8;
+  --cdim:    rgba(240,237,232,0.65);
+  --border:  rgba(255,255,255,0.08);
+  --borange: rgba(232,99,10,0.25);
+  --transition: all 0.3s ease;
+  --transition-slow: all 0.6s ease;
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Tajawal', sans-serif;
+  background: var(--navy);
+  color: var(--cream);
+  overflow-x: hidden;
+}
+
+/* =============================================
+   PRELOADER
+   ============================================= */
+
+#preloader {
+  position: fixed;
+  inset: 0;
+  background: var(--navy);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 20px;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+#preloader.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.preloader-logo {
+  font-family: 'Almarai', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+.preloader-logo span {
+  color: var(--orange);
+}
+
+.preloader-bar {
+  width: 160px;
+  height: 3px;
+  background: var(--navy3);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.preloader-bar::after {
+  content: '';
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--orange);
+  border-radius: 100px;
+  animation: preload 1.2s ease forwards;
+}
+
+@keyframes preload {
+  to { width: 100%; }
+}
+
+/* =============================================
+   SCROLL TO TOP
+   ============================================= */
+
+#scroll-top {
+  position: fixed;
+  bottom: 28px;
+  left: 28px;
+  width: 44px;
+  height: 44px;
+  background: var(--orange);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 998;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease, background 0.3s ease;
+  box-shadow: 0 4px 20px rgba(232,99,10,0.4);
+}
+
+#scroll-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+#scroll-top:hover {
+  background: var(--orange2);
+}
+
+/* =============================================
+   DIVIDER
+   ============================================= */
+
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(232,99,10,0.4), transparent);
+}
+
+/* =============================================
+   SECTION BASE
+   ============================================= */
+
+.section {
+  padding: 88px 60px;
+}
+
+.sec-tag {
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--orange);
+  display: block;
+  margin-bottom: 10px;
+}
+
+.sec-title {
+  font-family: 'Almarai', sans-serif;
+  font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+.sec-sub {
+  font-size: 0.92rem;
+  color: var(--cdim);
+  max-width: 500px;
+  line-height: 1.75;
+}
+
+/* =============================================
+   BUTTONS
+   ============================================= */
+
+.btn-main {
+  background: var(--orange);
+  color: #fff;
+  padding: 13px 34px;
+  border: none;
+  border-radius: 4px;
+  font-family: 'Almarai', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: var(--transition);
+  box-shadow: 0 6px 25px rgba(232,99,10,0.35);
+}
+
+.btn-main:hover {
+  background: var(--orange2);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 35px rgba(232,99,10,0.5);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--cream);
+  padding: 13px 34px;
+  border: 1px solid rgba(240,237,232,0.2);
+  border-radius: 4px;
+  font-family: 'Almarai', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: var(--transition);
+}
+
+.btn-ghost:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+/* =============================================
+   REVEAL ANIMATION
+   ============================================= */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(30px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* stagger delays */
+.reveal[data-delay="1"] { transition-delay: 0.1s; }
+.reveal[data-delay="2"] { transition-delay: 0.2s; }
+.reveal[data-delay="3"] { transition-delay: 0.3s; }
+.reveal[data-delay="4"] { transition-delay: 0.4s; }
+.reveal[data-delay="5"] { transition-delay: 0.5s; }
+.reveal[data-delay="6"] { transition-delay: 0.6s; }

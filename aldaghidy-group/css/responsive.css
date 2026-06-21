@@ -1,0 +1,165 @@
+/* =============================================
+   RESPONSIVE - TABLET (max 1100px)
+   ============================================= */
+
+@media (max-width: 1100px) {
+  .srv-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .foot-top {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* =============================================
+   RESPONSIVE - MOBILE (max 900px)
+   ============================================= */
+
+@media (max-width: 900px) {
+  /* Nav */
+  nav {
+    padding: 12px 18px;
+  }
+
+  nav.scrolled {
+    padding: 9px 18px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  /* Hero */
+  .hero-inner {
+    grid-template-columns: 1fr;
+    padding: 88px 18px 56px;
+    text-align: center;
+  }
+
+  .hero-right {
+    display: none;
+  }
+
+  .hero-btns {
+    justify-content: center;
+  }
+
+  .hero-nums {
+    justify-content: center;
+  }
+
+  .hero-sub {
+    margin: 0 auto 34px;
+  }
+
+  /* Sections */
+  .section,
+  .order-section {
+    padding: 56px 18px;
+  }
+
+  /* About */
+  .about-inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  /* Services */
+  .srv-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Projects */
+  .proj-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .proj-card:first-child,
+  .proj-card:nth-child(5) {
+    grid-column: span 2;
+  }
+
+  /* Process */
+  .proc-steps {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 26px;
+  }
+
+  .proc-steps::before {
+    display: none;
+  }
+
+  /* Testimonials */
+  .testi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Order */
+  .order-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .f-row {
+    grid-template-columns: 1fr;
+  }
+
+  /* Footer */
+  footer {
+    padding: 34px 18px 20px;
+  }
+
+  .foot-top {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .foot-bottom {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  /* Scroll to top - position on mobile */
+  #scroll-top {
+    bottom: 18px;
+    left: 18px;
+  }
+}
+
+/* =============================================
+   RESPONSIVE - SMALL MOBILE (max 480px)
+   ============================================= */
+
+@media (max-width: 480px) {
+  .proj-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .proj-card:first-child,
+  .proj-card:nth-child(5) {
+    grid-column: span 1;
+  }
+
+  .foot-top {
+    grid-template-columns: 1fr;
+  }
+
+  .proc-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-nums {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .num-item {
+    border-right: none;
+    padding-right: 0;
+  }
+}
